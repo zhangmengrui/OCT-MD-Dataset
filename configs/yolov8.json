@@ -1,0 +1,22 @@
+{
+  "model": "yolo",
+  "architecture": "ultralytics/yolov8n-cls",
+  "pretrained_model": "yolov8n-cls.pt",
+  "model_yaml": "yolov8n-cls.yaml",
+  "n_splits": 5,
+  "image_size": 320,
+  "batch_size": 16,
+  "epochs": 100,
+  "learning_rate": 0.0005,
+  "weight_decay": 0.0001,
+  "num_workers": 4,
+  "seed": 42,
+  "pretrained": true,
+  "amp": true,
+  "degrees": 10.0,
+  "fliplr": 0.5,
+  "hsv_h": 0.015,
+  "hsv_s": 0.4,
+  "hsv_v": 0.4
+}
+

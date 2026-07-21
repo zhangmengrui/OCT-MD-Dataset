@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata in this file."
+title: "OCT-MD-Dataset"
+type: software
+authors:
+  - family-names: "Zhang"
+    given-names: "Mengrui"
+repository-code: "https://github.com/zhangmengrui/OCT-MD-Dataset"
+license: "MIT"

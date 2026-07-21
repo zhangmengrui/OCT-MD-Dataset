@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+
+# Local data, training artifacts, checkpoints, and evaluation outputs
+data/
+dataset/
+data_split/
+checkpoints/
+runs/
+results/
+outputs/
+*.xlsx
+*.tiff
+*.pth
+*.pt
+
+# Keep unpublished result figures out of version control.
+output/**/*.tiff
+output/**/*.png
