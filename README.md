@@ -45,9 +45,6 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-The first pretrained training run may download public ImageNet or Ultralytics base
-weights. Set `"pretrained": false` in a config to train from random initialization.
-
 ## Prepare the dataset
 
 Create the fixed patient-level test set and five training/validation folds:
@@ -134,16 +131,12 @@ python scripts/plot_results.py \
   --output output/convnext
 ```
 
-The files are saved under the requested model directory:
-
-```text
-output/<model>/
-├── confusion_matrix.tiff
-├── roc_curve.tiff
-└── tsne.tiff
-```
-
 ## Citation and license
 
-When using the images, cite the dataset DOI and follow the citation instructions
-on Figshare.
+If you use the OCT images, please cite the dataset using the citation information
+provided on Figshare:
+
+- Dataset DOI: <https://doi.org/10.6084/m9.figshare.30747137.v2>
+
+If you use the source code, please cite this repository using the metadata in
+[CITATION.cff](CITATION.cff). 
