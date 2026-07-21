@@ -48,7 +48,7 @@ pip install -r requirements.txt
 The first pretrained training run may download public ImageNet or Ultralytics base
 weights. Set `"pretrained": false` in a config to train from random initialization.
 
-## 1. Prepare the dataset
+## Prepare the dataset
 
 Create the fixed patient-level test set and five training/validation folds:
 
@@ -77,7 +77,7 @@ data_split/
     └── ...
 ```
 
-## 2. Train the models
+## Train the models
 
 | Configuration | Implementation |
 | --- | --- |
@@ -97,12 +97,7 @@ python train.py --config configs/swin.json --fold-root path/to/data_split/folds 
 python train.py --config configs/yolov8.json --fold-root path/to/data_split/folds --output runs/yolo
 ```
 
-Use `--folds 0` or `--folds 0,1` for selected folds. Native PyTorch checkpoints
-are written to `runs/<model>/foldN/best.pth`; YOLOv8 checkpoints are written to
-`runs/yolo/foldN/weights/best.pt`. Training histories and summaries are stored
-beside the checkpoints.
-
-## 3. Test one checkpoint
+## Test one checkpoint
 
 ```bash
 python test.py \
@@ -113,10 +108,7 @@ python test.py \
   --save-features
 ```
 
-Use `--model resnet50`, `--model swin`, or `--model yolo` with the corresponding
-checkpoint for the other models.
-
-## 4. Evaluate all five folds
+## Evaluate all five folds
 
 Evaluate every fold on the same fixed test set and calculate mean +/- sample
 standard deviation across folds:
@@ -130,7 +122,7 @@ python test_folds.py \
   --save-features
 ```
 
-## 5. Generate result figures
+## Generate result figures
 
 Generate the normalized confusion matrix,
 one-vs-rest ROC curves, and t-SNE plot from a selected fold:
