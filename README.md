@@ -76,13 +76,6 @@ data_split/
 
 ## Train the models
 
-| Configuration | Implementation |
-| --- | --- |
-| `configs/convnext.json` | timm ConvNeXt-Tiny |
-| `configs/resnet50.json` | torchvision ResNet-50 |
-| `configs/swin.json` | torchvision Swin-T |
-| `configs/yolov8.json` | Ultralytics YOLOv8n classification |
-
 Each configuration records the architecture, image size, batch size, epochs,
 AdamW learning rate, weight decay, seed, worker count, pretrained setting, and AMP
 setting. Train all five folds with:
@@ -103,32 +96,6 @@ python test.py \
   --data path/to/data_split/test \
   --output results/convnext/fold0 \
   --save-features
-```
-
-## Evaluate all five folds
-
-Evaluate every fold on the same fixed test set and calculate mean +/- sample
-standard deviation across folds:
-
-```bash
-python test_folds.py \
-  --model convnext \
-  --checkpoint-root runs/convnext \
-  --data path/to/data_split/test \
-  --output results/convnext \
-  --save-features
-```
-
-## Generate result figures
-
-Generate the normalized confusion matrix,
-one-vs-rest ROC curves, and t-SNE plot from a selected fold:
-
-```bash
-python scripts/plot_results.py \
-  --predictions results/convnext/fold0/predictions.csv \
-  --features results/convnext/fold0/features.csv \
-  --output output/convnext
 ```
 
 ## Citation and license
